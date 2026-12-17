@@ -1,0 +1,28 @@
+---
+# Always-active tool slots: playerData.ExtraToolEquips entries named AlwaysActive_0 to AlwaysActive_19.
+# The names and the count match the Simple Cheats mod (Nexus Mods, Silksong mod 19), so saves edited by
+# either one can be read by the other.
+slot_prefix: AlwaysActive_
+slots: 20
+
+# The tools that can be made always active without --force: the 18 the mod offers.
+# Key: the name in the save. Value: the name shown in the game.
+tools:
+  Compass: Compass
+  Rosary Magnet: Magnetite Brooch
+  Bone Necklace: Shard Pendant
+  Weighted Anklet: Weighted Belt
+  Barbed Wire: Barbed Bracelet
+  Dead Mans Purse: Dead Bug's Purse
+  Shell Satchel: Shell Satchel
+  Magnetite Dice: Magnetite Dice
+  Scuttlebrace: Scuttlebrace
+  Wallcling: Ascendant's Grip
+  Musician Charm: Spider Strings
+  Sprintmaster: Silkspeed Anklets
+  Thief Charm: Thief's Mark
+  Longneedle: Longclaw
+  Pinstress Tool: Pin Badge
+  Quick Sling: Quick Sling
+  White Ring: Weavelight
+  Bell Bind: Warding Bell

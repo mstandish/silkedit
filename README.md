@@ -32,6 +32,12 @@ silkedit zone info terminus
 # Choose which Old Heart is kept as the memento in your Bellhome
 silkedit cheat memento_heart_coral
 
+# Make tools always active, without equipping them on a crest
+silkedit alwaysactive list
+silkedit alwaysactive add "Magnetite Brooch" compass
+silkedit alwaysactive remove compass
+silkedit alwaysactive clear
+
 # Analyze or edit your enemy kill records
 # If you have a terminal emulator compatible with `imgcat` (such as iterm2),
 # an image of each enemy is also shown. Add --no-images to turn that off.
@@ -63,6 +69,7 @@ silkedit permaload -n v1.0_silksoul_mode_act3complete
 All available commands:
 ```
 $ silkedit -h
+  alwaysactive   Makes tools always active, without equipping them on a crest
   backup         Backs up the savefile
   restore        Restore a backup to the savefile. Providing no parameters restores the latest backup.
   cheat          Applies one or more cheats to the selected savefile
@@ -97,6 +104,33 @@ ability_teleport           all_toolkits_and_pouches   easy_flea_games_win       
 ability_walljump           all_tools                  give_consumables           quill_none
 all_abilities              all_weapon_upgrades        give_farsight              quill_purple
 ```
+
+Always-active tools:
+
+`silkedit alwaysactive` makes tools work without being equipped on a crest. It uses the same save slots as the [Simple Cheats](https://www.nexusmods.com/hollowknightsilksong/mods/19) mod, so tools added by either one show up in the other. The game reads these slots itself, so the tools stay active without the mod installed.
+
+Tools can be named by their in-game name or their name in the save. These are supported; any other tool, or a tool you haven't obtained yet, needs `--force`:
+
+| In-game name      | Name in the save |
+|-------------------|------------------|
+| Ascendant's Grip  | Wallcling        |
+| Barbed Bracelet   | Barbed Wire      |
+| Compass           | Compass          |
+| Dead Bug's Purse  | Dead Mans Purse  |
+| Longclaw          | Longneedle       |
+| Magnetite Brooch  | Rosary Magnet    |
+| Magnetite Dice    | Magnetite Dice   |
+| Pin Badge         | Pinstress Tool   |
+| Quick Sling       | Quick Sling      |
+| Scuttlebrace      | Scuttlebrace     |
+| Shard Pendant     | Bone Necklace    |
+| Shell Satchel     | Shell Satchel    |
+| Silkspeed Anklets | Sprintmaster     |
+| Spider Strings    | Musician Charm   |
+| Thief's Mark      | Thief Charm      |
+| Warding Bell      | Bell Bind        |
+| Weavelight        | White Ring       |
+| Weighted Belt     | Weighted Anklet  |
 
 Available Spawn Points
 
