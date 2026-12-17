@@ -2,7 +2,7 @@
 
 Silkedit is a tool that allows quick and easy editing of savefiles for Hollow Knight and Silksong.
 
-It has built-in cheats, can zone the player to nearly any bench or spawn point in the game (such as spawning where you obtain a skill), can edit the enemy journal to quickly update all required kills, and can save and restore the state of savefiles to provide you with a much larger save capacity.
+It has built-in cheats, can make tools always active without equipping them, can zone the player to nearly any bench or spawn point in the game (such as spawning where you obtain a skill), can edit the enemy journal to quickly update all required kills, and can save and restore the state of savefiles to provide you with a much larger save capacity.
 
 What's useful to note is that the game has a few seconds in between when you exit a game and when the main menu gets loaded during which you can apply cheats to your savefile. This means that you don't have to exit out of the game to reload your cheats - just quit to the main menu and run silkedit before it loads.
 
@@ -69,19 +69,19 @@ silkedit permaload -n v1.0_silksoul_mode_act3complete
 All available commands:
 ```
 $ silkedit -h
-  alwaysactive   Makes tools always active, without equipping them on a crest
-  backup         Backs up the savefile
-  restore        Restore a backup to the savefile. Providing no parameters restores the latest backup.
-  cheat          Applies one or more cheats to the selected savefile
-  edit           Edit the savefile directly
-  diff           Diffs the current savegame against the latest backup, a specified backup, or a different save
-  journal        Manages the journal of enemy kills
-  permasave      Saves a local copy of a game into the config to restore later.
-  permaload      Restores a permasave into the slot
-  unpack         Unpacks a save file or backup to JSON/YAML for manual editing
-  repack         Packs the JSON/YAML to the savefile
-  zone           Zones the character to a different respawn point
-  mkzone         Adds a new spawn point to the library
+  alwaysactive      Makes tools always active, without equipping them on a crest
+  backup            Backs up the savefile
+  restore           Restore a backup to the savefile. Providing no parameters restores the latest backup.
+  cheat             Applies one or more cheats to the selected savefile
+  edit              Edit the savefile directly
+  diff              Diffs the current savegame against the latest backup, a specified backup, or a different save
+  journal           Manages the journal of enemy kills
+  permasave         Saves a local copy of a game into the config to restore later.
+  permaload         Restores a permasave into the slot
+  unpack            Unpacks a save file or backup to JSON/YAML for manual editing
+  repack            Packs the JSON/YAML to the savefile
+  zone              Zones the character to a different respawn point
+  mkzone            Adds a new spawn point to the library
 ```
 
 Available cheats:
@@ -109,7 +109,7 @@ Always-active tools:
 
 `silkedit alwaysactive` makes tools work without being equipped on a crest. It writes them to the same save slots as the [Simple Cheats](https://www.nexusmods.com/hollowknightsilksong/mods/19) mod. The game reads these slots itself, so the tools stay active without the mod installed.
 
-Tools can be named by their in-game name or their name in the save. These are supported; any other tool, or a tool you haven't obtained yet, needs `--force`:
+Tools can be named by their in-game name or their name in the save. These tools are supported:
 
 | In-game name      | Name in the save |
 |-------------------|------------------|
@@ -131,6 +131,8 @@ Tools can be named by their in-game name or their name in the save. These are su
 | Warding Bell      | Bell Bind        |
 | Weavelight        | White Ring       |
 | Weighted Belt     | Weighted Anklet  |
+
+Adding a tool you haven't obtained yet, or one that isn't in the table, needs `--force`. Even with `--force`, the tool has to be one that the `all_tools`, `all_spells` or `give_linecaster` cheats can give.
 
 Available Spawn Points
 
@@ -349,6 +351,13 @@ If you already have ruby on your system, just run:
 gem install silkedit
 ```
 
+The RubyGems release (0.1.10) is older than this repository and doesn't include `alwaysactive`. To install from a clone of this repository instead, run this from its root:
+
+```bash
+bundle install
+bundle exec rake install
+```
+
 If you don't already have ruby on your system, you will need to install it first.
 
 ### Windows
@@ -379,6 +388,8 @@ podman build -f container/Containerfile -t localhost/silkedit .
 ```
 
 Then copy `container/silkedit` to a folder on your `PATH` and run it like the regular `silkedit` command. It mounts your Silksong save folder, keeps silkedit's backups in `~/.local/share/silkedit`, runs without network access, and won't start while the game is running. The variables at the top of the script change those defaults.
+
+That check also rules out the quit-to-main-menu shortcut described at the top of this page, so quit the game completely first. The image contains a copy of silkedit, so rebuild it after updating this repository.
 
 ## Attribution
 
