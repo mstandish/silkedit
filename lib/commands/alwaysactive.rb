@@ -60,8 +60,9 @@ Rbcli.command 'alwaysactive' do
     end
 
     statuses = names.map do |name|
+      # Resolve before changing the save: once its slot is emptied, a tool silkedit doesn't know can't be matched
+      tool = tools.resolve(name, tools.active_tools(s.data)) || name
       status = action == 'add' ? tools.add(s.data, name, force: params[:force]) : tools.remove(s.data, name)
-      tool = tools.resolve(name, tools.active_tools(s.data))
       case status
       when :success
         Rbcli.log.info "#{action == 'add' ? 'Added' : 'Removed'} #{tools.label(tool)}".colorize(:green)
