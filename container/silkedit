@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Runs silkedit from a container with rootless podman, as if it were installed. Linux only.
+# Build the image first, from the repository root:
+#   podman build -f container/Containerfile -t localhost/silkedit .
+# then put this script on your PATH under the name silkedit.
+#
+#   SILKEDIT_SAVES    the folder that holds the <steamid> save folder
+#                     (default: the Silksong save folder in ~/.config/unity3d)
+#   SILKEDIT_STATE    silkedit's home in the container: backups, unpacked saves, ~/.silkedit.yaml
+#                     (default: ~/.local/share/silkedit. silkedit keeps backups under $TMPDIR, so this keeps them
+#                     out of /tmp, which is often cleared at boot)
+#   SILKEDIT_NETWORK  set to 1 to allow network access. Only `journal` needs it, for enemy images.
+#   SILKEDIT_SAVENUM  default save slot, passed through to silkedit
+#   SILKEDIT_IMAGE    image to run (default: localhost/silkedit:latest)
+set -euo pipefail
+
+saves="${SILKEDIT_SAVES:-$HOME/.config/unity3d/Team Cherry/Hollow Knight Silksong}"
+state="${SILKEDIT_STATE:-$HOME/.local/share/silkedit}"
+image="${SILKEDIT_IMAGE:-localhost/silkedit:latest}"
+
+if pgrep -f '/Hollow Knight Silksong/Hollow Knight Silksong( |$)' >/dev/null; then
+  echo "silkedit: Silksong is running; quit the game before editing saves" >&2
+  exit 1
+fi
+[ -d "$saves" ] || { echo "silkedit: save folder not found: $saves" >&2; exit 1; }
+mkdir -p "$state/tmp"
+
+tty=()
+if [ -t 0 ] && [ -t 1 ]; then tty=(-t); fi
+net=(--network none)
+if [ "${SILKEDIT_NETWORK:-0}" = 1 ]; then net=(); fi
+
+# keep-id: files are written as you, not root. label=disable: don't relabel the save folder for SELinux.
+exec podman run --rm -i "${tty[@]}" "${net[@]}" \
+  --userns=keep-id --security-opt label=disable \
+  -e HOME=/home/silk -e TMPDIR=/home/silk/tmp -e SILKEDIT_SAVENUM -e TERM \
+  -v "$state":/home/silk \
+  -v "$saves":"/home/silk/.config/unity3d/Team Cherry/Hollow Knight Silksong" \
+  -w /home/silk "$image" "$@"

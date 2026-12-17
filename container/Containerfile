@@ -1,0 +1,30 @@
+# Builds silkedit from this checkout. Run from the repository root:
+#   podman build -f container/Containerfile -t localhost/silkedit .
+# The build context must include .git: the gemspec lists the gem's files with `git ls-files`.
+# Ruby 3.4 because silkedit pins nokogiri 1.18.10, which has no prebuilt gem for Ruby 3.5 or later.
+FROM docker.io/library/ruby:3.4
+
+# Optional. When set, the build fails unless the checkout is at this commit with no local changes.
+ARG SILKEDIT_COMMIT=
+LABEL org.opencontainers.image.revision="${SILKEDIT_COMMIT}"
+
+# `silkedit edit` opens the save in vi
+RUN apt-get update && apt-get install -y --no-install-recommends vim-tiny && rm -rf /var/lib/apt/lists/*
+
+COPY . /opt/silkedit
+WORKDIR /opt/silkedit
+# Untracked files under lib/ or exe/ would be left out of the gem without any error, so stop instead.
+RUN git config --global --add safe.directory /opt/silkedit \
+ && if [ -n "${SILKEDIT_COMMIT}" ]; then \
+      [ "$(git rev-parse HEAD)" = "${SILKEDIT_COMMIT}" ] && [ -z "$(git status --porcelain)" ] \
+        || { echo "Checkout is not a clean ${SILKEDIT_COMMIT}" >&2; exit 1; }; \
+    fi \
+ && untracked="$(git ls-files --others --exclude-standard lib exe)" \
+ && { [ -z "$untracked" ] || { echo "Untracked files would be left out of the gem: $untracked" >&2; exit 1; }; } \
+ && gem build silkedit.gemspec \
+ && gem install --no-document ./silkedit-*.gem \
+ && gem contents silkedit > /tmp/silkedit-files \
+ && grep -q 'cheats/silksong_cheats.rb' /tmp/silkedit-files
+
+WORKDIR /root
+ENTRYPOINT ["silkedit"]

@@ -370,6 +370,16 @@ rbenv install "$(rbenv install -l | grep -v - | tail -1)"
 
 [https://github.com/rbenv/rbenv?tab=readme-ov-file#using-package-managers](https://github.com/rbenv/rbenv?tab=readme-ov-file#using-package-managers)
 
+### Container (Linux)
+
+To skip installing Ruby, run silkedit in a container with podman. Build the image from the root of this repository:
+
+```bash
+podman build -f container/Containerfile -t localhost/silkedit .
+```
+
+Then copy `container/silkedit` to a folder on your `PATH` and run it like the regular `silkedit` command. It mounts your Silksong save folder, keeps silkedit's backups in `~/.local/share/silkedit`, runs without network access, and won't start while the game is running. The variables at the top of the script change those defaults.
+
 ## Attribution
 
 The enemy location descriptions shown by `silkedit journal` are taken from the [Hollow Knight Wiki](https://hollowknight.wiki), whose text is available under the [Creative Commons Attribution-ShareAlike 3.0](https://creativecommons.org/licenses/by-sa/3.0/) license. Each description is the text of the "Location" section of that enemy's wiki page (or pages), with wiki markup removed; a few are condensed from that section's tables or map captions, and those over 750 characters are reworded to fit. Some of this text has been modified or summarized by AI, so it may differ from the wiki's wording. They are stored in `lib/silkedit/config/silksong/enemylist.yaml` and remain under that license.
