@@ -1,7 +1,6 @@
 ---
 # Always-active tool slots: playerData.ExtraToolEquips entries named AlwaysActive_0 to AlwaysActive_19.
-# The names and the count match the Simple Cheats mod (Nexus Mods, Silksong mod 19), so saves edited by
-# either one can be read by the other.
+# The names and the count match the Simple Cheats mod (Nexus Mods, Silksong mod 19).
 slot_prefix: AlwaysActive_
 slots: 20
 

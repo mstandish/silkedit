@@ -107,7 +107,7 @@ all_abilities              all_weapon_upgrades        give_farsight             
 
 Always-active tools:
 
-`silkedit alwaysactive` makes tools work without being equipped on a crest. It uses the same save slots as the [Simple Cheats](https://www.nexusmods.com/hollowknightsilksong/mods/19) mod, so tools added by either one show up in the other. The game reads these slots itself, so the tools stay active without the mod installed.
+`silkedit alwaysactive` makes tools work without being equipped on a crest. It writes them to the same save slots as the [Simple Cheats](https://www.nexusmods.com/hollowknightsilksong/mods/19) mod. The game reads these slots itself, so the tools stay active without the mod installed.
 
 Tools can be named by their in-game name or their name in the save. These are supported; any other tool, or a tool you haven't obtained yet, needs `--force`:
 
