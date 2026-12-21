@@ -1,0 +1,11 @@
+# Everything needed to compile the app, so that no development packages have to be installed on the host. Use the
+# Fedora version the binary will run on: it links against that system's Qt and KDE Frameworks.
+ARG FEDORA=44
+FROM registry.fedoraproject.org/fedora:${FEDORA}
+RUN dnf -y install --setopt=install_weak_deps=False \
+      gcc-c++ cmake ninja-build extra-cmake-modules gettext \
+      qt6-qtbase-devel qt6-qtdeclarative-devel qt6-qtsvg-devel \
+      kf6-kirigami-devel kf6-kirigami-addons-devel kf6-ki18n-devel kf6-kcoreaddons-devel \
+      kf6-kconfig-devel kf6-kiconthemes-devel kf6-qqc2-desktop-style \
+      json-devel openssl-devel python3-pyyaml desktop-file-utils appstream \
+ && dnf clean all

@@ -1,0 +1,194 @@
+---
+# How the app names and groups what silkedit offers. A cheat that is missing here is not shown, so parity.sh checks
+# that every cheat of the Ruby engine is listed once.
+#
+# cheats: <name in silkedit>: [<title>, <description>]
+cheats:
+- group: Everything at Once
+  cheats:
+    max_everything: [Max Everything, "All masks, spools, upgrades, abilities, crests, skills, tools, consumables, rosaries, and shards"]
+    refresh: [Refill Supplies, "Fill up shell shards and the liquids of obtained tools"]
+    unkill: [Revive, "Bring back a dead character with its rosaries, also in Steel Soul mode"]
+- group: Health, Silk, and Needle
+  cheats:
+    all_health_masks: [All Masks, "Raise health to the maximum of 10 masks"]
+    all_silk_spools: [All Silk Spools, "Raise silk to the maximum, with all silk hearts"]
+    overcharge_silk: [Overcharge Silk, "Go past the normal silk limit"]
+    all_weapon_upgrades: [All Needle Upgrades, "Upgrade the needle to its last level"]
+- group: Money and Supplies
+  cheats:
+    max_rosaries: [Max Rosaries, "Set rosaries to 999,999"]
+    max_shards: [Max Shell Shards, "Fill the shard pouch, up to the limit set by its upgrades"]
+    max_liquids: [Refill Liquids, "Refill the liquids of obtained tools"]
+    give_consumables: [Give Consumables, "100 of each rosary string, shard bundle, silkeater, and similar item, and a Growstone"]
+- group: Abilities
+  cheats:
+    all_abilities: [All Abilities, "Every movement and needle ability"]
+    ability_dash: [Swift Step, "Dash and sprint"]
+    ability_drift: [Drifter's Cloak, "Glide while falling"]
+    ability_doublejump: [Faydown Cloak, "Jump again in the air"]
+    ability_walljump: [Cling Grip, "Cling to walls and jump off them"]
+    ability_harpoon: [Clawline, "Harpoon dash"]
+    ability_superjump: [Silk Soar, "Launch straight up"]
+    ability_charge_weapon: [Needle Strike, "Charged needle attack"]
+    ability_silkspecial: [Silk Skills, "Allow silk skills to be used"]
+    ability_needolin: [Needolin, "Play the Needolin"]
+    ability_needolin_up: [Needolin Memory Melody, "The Needolin song that enters memories"]
+    ability_needolin_down: [Needolin Travel Melody, "The Needolin song that calls fast travel, Beastling Call"]
+    ability_teleport: [Beastling Call, "Travel from anywhere to a Bellway"]
+    ability_sylphsong: [Sylphsong, "Eva's last gift"]
+- group: Crests, Skills, and Tools
+  cheats:
+    all_crests: [All Crests, "Unlock every crest. Crests already in the save keep their tools."]
+    all_crest_unlocks: [All Crest Slots, "Unlock every tool slot of the crests in the save"]
+    all_eva_upgrades: [All Eva Upgrades, "Both extra tool slots and both Hunter crest upgrades"]
+    all_spells: [All Silk Skills, "Unlock every silk skill"]
+    all_tools: [All Tools, "Unlock every tool"]
+    all_toolkits_and_pouches: [All Tool Pouches and Kits, "Fully upgrade the tool pouch and the crafting kit"]
+    max_tool_uses: [Refill Tools, "Refill the uses of obtained tools past their normal limit"]
+    overcharge_tools: [Overcharge Tools, "Set every tool to 1000 uses"]
+    give_linecaster: [Give Linecaster, "The Linecaster with its lures"]
+    give_farsight: [Give Farsight, "Mark the Farsight as built"]
+- group: Map and Travel
+  cheats:
+    all_maps: [All Maps, "Obtain the map of every area"]
+    toggle_map_reveal: [Reveal Full Map, "Show every room on the map, visited or not"]
+    toggle_flea_reveal: [Show Fleas on Map, "Mark the location of every lost flea"]
+    all_fasttravel: [All Fast Travel, "Unlock every Bellway and Ventrica station"]
+    all_bellshrines: [All Bellshrines, "Ring every bellshrine"]
+    unlock_terminus_door: [Unlock Terminus Door, "Open the door at the Terminus"]
+    quill_white: [White Quill, "Own the white quill"]
+    quill_red: [Red Quill, "Own the red quill"]
+    quill_purple: [Purple Quill, "Own the purple quill"]
+    quill_none: [No Quill, "Take the quill away"]
+- group: Quests and Collections
+  cheats:
+    all_fleas: [All Fleas, "Rescue every lost flea"]
+    all_reelbugs: [All Reelbugs, "Collect every Reelbug"]
+    complete_mushroom_quest: [Complete Mister Mushroom Quest, "Find Mister Mushroom in all seven places"]
+    destroy_voidmasses: [Destroy Void Masses, "Act 3 only. Destroys every Void Mass, counts the kills, and starts the Dark Hearts wish."]
+    easy_dice_game_win: [Easy Dice Game, "Empty the bank of the dice pilgrim"]
+    easy_flea_games_win: [Win Flea Games, "Set a high score in all three flea games"]
+- group: Bellhome
+  cheats:
+    memento_heart_flower: [Flower Heart Memento, "Keep the Flower Heart in the Bellhome, in place of any other heart"]
+    memento_heart_coral: [Coral Heart Memento, "Keep the Coral Heart in the Bellhome, in place of any other heart"]
+    memento_heart_hunter: [Hunter Heart Memento, "Keep the Hunter Heart in the Bellhome, in place of any other heart"]
+    memento_heart_clover: [Clover Heart Memento, "Keep the Clover Heart in the Bellhome, in place of any other heart"]
+    bellhome_unpainted: [Unpainted Bellhome, "Remove the paint from the Bellhome"]
+    bellhome_red: [Red Bellhome, "Paint the Bellhome red"]
+    bellhome_white: [White Bellhome, "Paint the Bellhome white"]
+    bellhome_black: [Black Bellhome, "Paint the Bellhome black"]
+    bellhome_yellow: [Yellow Bellhome, "Paint the Bellhome yellow"]
+    bellhome_blue: [Blue Bellhome, "Paint the Bellhome blue"]
+    bellhome_chrome: [Chrome Bellhome, "Give the Bellhome a chrome finish"]
+- group: Game State
+  cheats:
+    toggle_fly_mode: [Fly Mode, "Jump in the air without limit"]
+    toggle_permadeath_mode: [Steel Soul Mode, "Switch between Standard and Steel Soul mode"]
+    toggle_cloakless: [Cloakless, "Take off the cloak. Rosaries and shards are held until it is put back on."]
+    toggle_curse: [Witch's Curse, "Put on the Cursed crest, or go back to the crest worn before it"]
+    capture: [Get Captured, "Wake up caged in The Slab without the cloak. Only before The Slab has been visited."]
+
+regions:
+  abyss: The Abyss
+  bellhart: Bellhart
+  bilewater: Bilewater
+  blastedsteps: Blasted Steps
+  bordercaves: The Surface
+  choralchambers: Choral Chambers
+  cogcore: Cogwork Core
+  cradle: The Cradle
+  deepdocks: Deep Docks
+  farfields: Far Fields
+  fay: Mount Fay
+  grandbellway: Grand Bellway
+  grandgate: Grand Gate
+  greymoor: Greymoor
+  highhalls: High Halls
+  huntersmarch: Hunter's March
+  karak: Sands of Karak
+  marrow: The Marrow
+  memorium: Memorium
+  memory: Memories
+  mossgrove: Moss Grotto
+  pharloombay: Pharloom Bay
+  putrifiedducts: Putrified Ducts
+  shellwood: Shellwood
+  sinnersroad: Sinner's Road
+  slab: The Slab
+  songclave: Songclave
+  underworks: Underworks
+  verdania: Verdania
+  weavenest: Weavenest Atla
+  whisperingvaults: Whispering Vaults
+  whiteward: Whiteward
+  wispthicket: Wisp Thicket
+  wormways: Wormways
+
+# Spawn points whose name in zones.yaml does not read well. The others use that name with spaces.
+zones:
+  abyss.bell_fixed: Diving bell (repaired)
+  bellhart.bench: Town bench
+  bilewater.exhaustorgan: Exhaust Organ
+  bordercaves.bench: Ruined Cradle bench
+  cogcore.bench: Core bench
+  cogcore.dancers_spawn: Cogwork Dancers
+  cogcore.melodytowers_spawn: Architect's Melody
+  cradle.destroyed: Destroyed Cradle
+  cradle.lace_spawn: Lace
+  deepdocks.bell_fixed: Diving bell (repaired)
+  deepdocks.dash_spawn: Swift Step
+  deepdocks.forgedaughter: Forge Daughter
+  deepdocks.fromabyss: Exit from the Abyss
+  farfields.act3area: Act 3 area
+  farfields.pilgrimsrest: Pilgrim's Rest
+  farfields.soprano_spawn: Karmelita memory entrance
+  farfields.upperentrance: Upper entrance
+  farfields.weavenest_cindril: Weavenest Cindril
+  grandgate.fleacamp_3: Flea camp 3
+  grandgate.nyleth_spawn: Nyleth memory entrance
+  greymoor.fleacamp_2: Flea camp 2
+  greymoor.halfwayhome: Halfway Home
+  greymoor.reaper_crest_spawn: Reaper crest
+  greymoor.yarnaby_spawn: Yarnaby
+  huntersmarch.trappedbench: Trapped bench
+  karak.coraltower: Coral Tower
+  marrow.bellbeast_spawn: Bell Beast
+  marrow.fleacamp_1: Flea camp 1
+  marrow.jail_pinchallenge: Bone jail
+  memorium.default: Entrance
+  memory.silkheart_1: First silk heart
+  mossgrove.bonebottom: Bone Bottom
+  mossgrove.chapel_inside: Inside the chapel
+  mossgrove.church_spawn: Church
+  mossgrove.druid: Moss Druid
+  mossgrove.gamestart_respawn: Start of the game
+  mossgrove.shaman_crest_spawn: Shaman crest
+  mossgrove.silkspear_spawn: Silkspear
+  mossgrove.wanderer_crest_spawn: Wanderer crest
+  pharloombay.dauntilus_2: Dauntilus 2
+  pharloombay.drowneddepths_east: Drowned Depths, east
+  pharloombay.drowneddepths_north: Drowned Depths, north
+  pharloombay.drowneddepths_west: Drowned Depths, west
+  pharloombay.manor: Saltbreak Manor
+  pharloombay.scourersfort_east: Scourer's Fort, east
+  pharloombay.scourersfort_meego: Scourer's Fort, Meego
+  pharloombay.submarine_manor: Submarine
+  putrifiedducts.fleafestival: Flea festival
+  shellwood.clinggrip_respawn: Cling Grip
+  shellwood.witch_crest_spawn: Witch crest
+  sinnersroad.east_permadeathmode: East (Steel Soul mode)
+  slab.firstsinner_spawn: First Sinner
+  slab.nw_inside: Northwest, inside
+  slab.nw_outside: Northwest, outside
+  underworks.harpoon_spawn: Clawline
+  underworks.north_a: North, first bench
+  underworks.north_b: North, second bench
+  underworks.north_c: North, third bench
+  verdania.bench: Ruins bench
+  weavenest.atla_bench: Atla bench
+  weavenest.atla_eva_spawn: Eva
+  whiteward.default: Entrance
+  wispthicket.default: Entrance
+  wormways.sharpdart_spawn: Sharpdart

@@ -1,0 +1,2 @@
+#pragma once
+#define SILKEDIT_VERSION "@PROJECT_VERSION@"

@@ -391,6 +391,22 @@ Then copy `container/silkedit` to a folder on your `PATH` and run it like the re
 
 That check also rules out the quit-to-main-menu shortcut described at the top of this page, so quit the game completely first. The image contains a copy of silkedit, so rebuild it after updating this repository.
 
+### KDE app (Linux)
+
+`kde/` holds a desktop app for KDE Plasma that edits the same saves without the command line. It has the cheats, spawn points, always-active tools and enemy journal, and it can change any other value in the save. Changes stay in memory, where they can be undone, until you save. Each save makes a backup first, in the folder that `container/silkedit` uses.
+
+The app is a compiled program and needs neither Ruby nor podman to run. Building it takes podman, but no development packages:
+
+```bash
+kde/build.sh install
+```
+
+This compiles the app in a Fedora container and installs it in `~/.local`, so it shows up in the application menu as Silkedit. Without `install`, the binary is left in `kde/build/bin/silkedit-kde`. It uses the system's Qt 6, KDE Frameworks 6 and Kirigami Addons, so the container has to match the Fedora version you run. The script picks that version itself on Fedora; elsewhere, set `SILKEDIT_FEDORA`.
+
+The cheats, zones and enemies come from the YAML files in `lib/silkedit/config`, which are built into the binary. Rebuild the app after changing them. The code that applies them is a C++ port of the Ruby engine. `kde/tests/parity.sh <save.dat>` checks that both give the same result for every cheat, zone and tool, and `kde/tests/ui.sh <folder>` clicks through the app on a copy of the `user1.dat` and `user2.dat` in that folder.
+
+If Silksong is running, the app asks before it saves. To use the quit-to-main-menu shortcut described at the top of this page, choose Save Anyway.
+
 ## Attribution
 
 The enemy location descriptions shown by `silkedit journal` are taken from the [Hollow Knight Wiki](https://hollowknight.wiki), whose text is available under the [Creative Commons Attribution-ShareAlike 3.0](https://creativecommons.org/licenses/by-sa/3.0/) license. Each description is the text of the "Location" section of that enemy's wiki page (or pages), with wiki markup removed; a few are condensed from that section's tables or map captions, and those over 750 characters are reworded to fit. Some of this text has been modified or summarized by AI, so it may differ from the wiki's wording. They are stored in `lib/silkedit/config/silksong/enemylist.yaml` and remain under that license.

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Silkedit
+GenericName=Save Editor
+Comment=Edit Hollow Knight: Silksong saves
+Exec=silkedit-kde
+Icon=io.github.mstandish.silkedit
+Categories=Qt;KDE;Game;
+Keywords=silksong;hollow knight;save;cheat;
+StartupNotify=true
+StartupWMClass=io.github.mstandish.silkedit
