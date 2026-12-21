@@ -2,6 +2,7 @@
 //   ui-test <folder for screenshots>
 #include "editor.h"
 #include "gamedata.h"
+#include "nonetwork.h"
 #include "savefile.h"
 
 #include <KLocalizedQmlContext>
@@ -15,6 +16,7 @@
 #include <QQuickStyle>
 #include <QQuickWindow>
 #include <QRegularExpression>
+#include <QTcpServer>
 #include <QTest>
 
 using namespace Qt::StringLiterals;
@@ -27,6 +29,7 @@ public:
     QString shots;
 
 private:
+    NoNetworkFactory m_noNetwork;
     QQmlApplicationEngine *m_engine = nullptr;
     QQuickWindow *m_window = nullptr;
     Editor *m_editor = nullptr;
@@ -112,6 +115,7 @@ private Q_SLOTS:
     void initTestCase()
     {
         m_engine = new QQmlApplicationEngine(this);
+        m_engine->setNetworkAccessManagerFactory(&m_noNetwork);
         KLocalization::setupLocalizedContext(m_engine);
         m_engine->loadFromModule("io.github.mstandish.silkedit", "Main");
         QVERIFY(!m_engine->rootObjects().isEmpty());
@@ -286,6 +290,33 @@ private Q_SLOTS:
         click(u"Cancel"_s);
         QVERIFY(m_editor->modified());
         m_editor->revert();
+    }
+
+    // A save can come from someone else. Markup in it must not make the app contact a server.
+    void markupInSave()
+    {
+        QTcpServer server;
+        QVERIFY(server.listen(QHostAddress::LocalHost));
+        int connections = 0;
+        connect(&server, &QTcpServer::newConnection, this, [&] { ++connections; });
+        const QString markup = u"<b>x</b><img src=\"http://127.0.0.1:%1/x.png\">"_s.arg(server.serverPort());
+        for (const QString &key : {u"version"_s, u"date"_s, u"respawnScene"_s, u"respawnMarkerName"_s}) {
+            QCOMPARE(m_editor->setRawText(u"/playerData/"_s + key, markup), QString());
+        }
+        QCOMPARE(m_editor->setRawText(u"/playerData/Tools/savedData/0/Name"_s, markup), QString());
+        for (const QString &page : {u"Overview"_s, u"Unsaved Changes"_s, u"All Values"_s}) {
+            click(page);
+            QTest::qWait(300);
+            QVERIFY2(connections == 0, qPrintable(page));
+        }
+        m_editor->setRawPath(u"/playerData/Tools/savedData"_s);
+        QTest::qWait(300);
+        m_editor->setRawPath(u"/playerData/Tools/savedData/0"_s);
+        QTest::qWait(300);
+        shot(u"markup"_s);
+        QCOMPARE(connections, 0);
+        m_editor->revert();
+        click(u"Backups"_s);
     }
 
     void narrow()

@@ -31,6 +31,7 @@ EditorPage {
             hoverEnabled: false
             down: false
             contentItem: Kirigami.TitleSubtitle {
+                textFormat: Text.PlainText
                 title: item.row.id
                 subtitle: i18nc("Old value, new value", "%1 \u2192 %2", item.row.before, item.row.after)
                 wrapMode: Text.Wrap

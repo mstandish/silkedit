@@ -1,5 +1,6 @@
 #include "config.h"
 #include "gamedata.h"
+#include "nonetwork.h"
 
 #include <KAboutData>
 #include <KIconTheme>
@@ -46,7 +47,9 @@ int main(int argc, char *argv[])
 
     loadGameData();
 
+    NoNetworkFactory noNetwork;
     QQmlApplicationEngine engine;
+    engine.setNetworkAccessManagerFactory(&noNetwork);
     KLocalization::setupLocalizedContext(&engine);
     engine.loadFromModule("io.github.mstandish.silkedit", "Main");
     return engine.rootObjects().isEmpty() ? 1 : QApplication::exec();

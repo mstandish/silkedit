@@ -71,6 +71,7 @@ EditorPage {
             contentItem: RowLayout {
                 spacing: Kirigami.Units.largeSpacing
                 Kirigami.TitleSubtitle {
+                    textFormat: Text.PlainText
                     Layout.fillWidth: true
                     title: item.row.title
                     subtitle: item.row.date

@@ -153,6 +153,7 @@ EditorPage {
             contentItem: RowLayout {
                 spacing: Kirigami.Units.largeSpacing
                 Kirigami.TitleSubtitle {
+                    textFormat: Text.PlainText
                     Layout.fillWidth: true
                     title: item.row.label
                     subtitle: item.row.location

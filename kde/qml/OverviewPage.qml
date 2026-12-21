@@ -48,11 +48,13 @@ EditorPage {
             FormCard.FormTextDelegate {
                 text: i18n("Spawn point")
                 description: i18nc("Marker in a scene", "%1 in %2", page.summary.respawnMarker, page.summary.respawnScene)
+                descriptionItem.textFormat: Text.PlainText
             }
             FormCard.FormDelegateSeparator {}
             FormCard.FormTextDelegate {
                 text: i18n("Last saved by the game")
                 description: i18nc("Date, game version", "%1, version %2", page.summary.date, page.summary.version)
+                descriptionItem.textFormat: Text.PlainText
             }
         }
 
