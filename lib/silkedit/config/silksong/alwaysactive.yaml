@@ -1,10 +1,12 @@
 ---
-# Always-active tool slots: playerData.ExtraToolEquips entries named AlwaysActive_0 to AlwaysActive_19.
-# The names and the count match the Simple Cheats mod (Nexus Mods, Silksong mod 19).
+# Always-active tool slots: playerData.ExtraToolEquips entries named AlwaysActive_0 to AlwaysActive_39.
+# The names match the Simple Cheats mod (Nexus Mods, Silksong mod 19), which uses the first 20. The game reads every
+# entry in the list, so the count only has to be enough for all the tools below.
 slot_prefix: AlwaysActive_
-slots: 20
+slots: 40
 
-# The tools that can be made always active without --force: the 18 the mod offers.
+# The tools that can be made always active without --force: every blue and yellow tool. Red tools and silk skills are
+# left out because the game only lets them be used from a crest slot.
 # Key: the name in the save. Value: the name shown in the game.
 tools:
   Compass: Compass
@@ -25,3 +27,24 @@ tools:
   Quick Sling: Quick Sling
   White Ring: Weavelight
   Bell Bind: Warding Bell
+  Quickbind: Injector Band
+  Multibind: Multibinder
+  Reserve Bind: Reserve Bind
+  Dazzle Bind: Claw Mirror
+  Dazzle Bind Upgraded: Claw Mirrors
+  Mosscreep Tool 1: Druid's Eye
+  Mosscreep Tool 2: Druid's Eyes
+  Fractured Mask: Fractured Mask
+  Lava Charm: Magma Bell
+  Spool Extender: Spool Extender
+  Flea Charm: Egg of Flealia
+  Poison Pouch: Pollip Pouch
+  Zap Imbuement: Volt Filament
+  Revenge Crystal: Memory Crystal
+  Brolly Spike: Sawtooth Circlet
+  Thief Claw: Snitch Pick
+  Maggot Charm: Wreath of Purity
+  Wisp Lantern: Wispfire Lantern
+  Deep Pearl: Deep Pearl
+  Salt Satchel: Salt Satchel
+  Treasure Tracker: Trextant
