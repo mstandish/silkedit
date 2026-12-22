@@ -33,6 +33,11 @@ RSpec.describe Silkedit::Cheat::SilksongAlwaysActive do
     expect(tools::TOOLS.keys - tools.known_tools).to be_empty
   end
 
+  it 'has a slot for every supported tool' do
+    tools::TOOLS.each_key { |tool| expect(tools.add(save, tool, force: true)).to eq(:success) }
+    expect(tools.active_tools(save)).to match_array(tools::TOOLS.keys)
+  end
+
   describe '.resolve' do
     it 'accepts in-game names and save names' do
       expect(tools.resolve('Magnetite Brooch')).to eq('Rosary Magnet')
@@ -42,6 +47,13 @@ RSpec.describe Silkedit::Cheat::SilksongAlwaysActive do
     it 'ignores case and apostrophes, and reads dashes as spaces' do
       expect(tools.resolve('dead bugs purse')).to eq('Dead Mans Purse')
       expect(tools.resolve('MAGNETITE-BROOCH')).to eq('Rosary Magnet')
+    end
+
+    it 'tells a tool from its upgrade' do
+      expect(tools.resolve('claw mirror')).to eq('Dazzle Bind')
+      expect(tools.resolve('claw mirrors')).to eq('Dazzle Bind Upgraded')
+      expect(tools.resolve('druids eye')).to eq('Mosscreep Tool 1')
+      expect(tools.resolve('druids eyes')).to eq('Mosscreep Tool 2')
     end
 
     it 'returns nil for unknown names' do

@@ -111,26 +111,59 @@ Always-active tools:
 
 Tools can be named by their in-game name or their name in the save. These tools are supported:
 
-| In-game name      | Name in the save |
-|-------------------|------------------|
-| Ascendant's Grip  | Wallcling        |
-| Barbed Bracelet   | Barbed Wire      |
-| Compass           | Compass          |
-| Dead Bug's Purse  | Dead Mans Purse  |
-| Longclaw          | Longneedle       |
-| Magnetite Brooch  | Rosary Magnet    |
-| Magnetite Dice    | Magnetite Dice   |
-| Pin Badge         | Pinstress Tool   |
-| Quick Sling       | Quick Sling      |
-| Scuttlebrace      | Scuttlebrace     |
-| Shard Pendant     | Bone Necklace    |
-| Shell Satchel     | Shell Satchel    |
-| Silkspeed Anklets | Sprintmaster     |
-| Spider Strings    | Musician Charm   |
-| Thief's Mark      | Thief Charm      |
-| Warding Bell      | Bell Bind        |
-| Weavelight        | White Ring       |
-| Weighted Belt     | Weighted Anklet  |
+| In-game name      | Name in the save     |
+|-------------------|----------------------|
+| Ascendant's Grip  | Wallcling            |
+| Barbed Bracelet   | Barbed Wire          |
+| Claw Mirror       | Dazzle Bind          |
+| Claw Mirrors      | Dazzle Bind Upgraded |
+| Compass           | Compass              |
+| Dead Bug's Purse  | Dead Mans Purse      |
+| Deep Pearl        | Deep Pearl           |
+| Druid's Eye       | Mosscreep Tool 1     |
+| Druid's Eyes      | Mosscreep Tool 2     |
+| Egg of Flealia    | Flea Charm           |
+| Fractured Mask    | Fractured Mask       |
+| Injector Band     | Quickbind            |
+| Longclaw          | Longneedle           |
+| Magma Bell        | Lava Charm           |
+| Magnetite Brooch  | Rosary Magnet        |
+| Magnetite Dice    | Magnetite Dice       |
+| Memory Crystal    | Revenge Crystal      |
+| Multibinder       | Multibind            |
+| Pin Badge         | Pinstress Tool       |
+| Pollip Pouch      | Poison Pouch         |
+| Quick Sling       | Quick Sling          |
+| Reserve Bind      | Reserve Bind         |
+| Salt Satchel      | Salt Satchel         |
+| Sawtooth Circlet  | Brolly Spike         |
+| Scuttlebrace      | Scuttlebrace         |
+| Shard Pendant     | Bone Necklace        |
+| Shell Satchel     | Shell Satchel        |
+| Silkspeed Anklets | Sprintmaster         |
+| Snitch Pick       | Thief Claw           |
+| Spider Strings    | Musician Charm       |
+| Spool Extender    | Spool Extender       |
+| Thief's Mark      | Thief Charm          |
+| Trextant          | Treasure Tracker     |
+| Volt Filament     | Zap Imbuement        |
+| Warding Bell      | Bell Bind            |
+| Weavelight        | White Ring           |
+| Weighted Belt     | Weighted Anklet      |
+| Wispfire Lantern  | Wisp Lantern         |
+| Wreath of Purity  | Maggot Charm         |
+
+Some of them have drawbacks or limits:
+
+- Wispfire Lantern and Silkspeed Anklets use up silk.
+- Multibinder heals more, but binding takes longer.
+- Barbed Bracelet makes you take more damage, and Thief's Mark makes you lose rosaries when hit.
+- Fractured Mask, Reserve Bind and Wreath of Purity run out, and are restored at a bench.
+- Claw Mirrors and Druid's Eyes are upgrades of Claw Mirror and Druid's Eye. Add only the one you have.
+
+Red tools and silk skills are not in the table because the game only lets them be used from a crest slot.
+
+Selecting an always-active tool in the game's tool menu unequips it, which also takes it out of its always-active slot.
 
 Adding a tool you haven't obtained yet, or one that isn't in the table, needs `--force`. Even with `--force`, the tool has to be one that the `all_tools`, `all_spells` or `give_linecaster` cheats can give.
 
